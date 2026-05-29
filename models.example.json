@@ -1,0 +1,19 @@
+{
+  "models": [
+    {
+      "name": "local-qwen35-mtp",
+      "provider": "local",
+      "model": "Qwen3.5-4B-Q4_K_M.gguf"
+    },
+    {
+      "name": "local-qwen3",
+      "provider": "local",
+      "model": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
+    },
+    {
+      "name": "local-qwen35-nonmtp",
+      "provider": "local",
+      "model": "Qwen3.5-4B-Q4_K_M-nonmtp.gguf"
+    }
+  ]
+}

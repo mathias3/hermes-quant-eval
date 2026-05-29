@@ -1,0 +1,9 @@
+{
+  "models": [
+    {
+      "name": "local-active",
+      "provider": "local",
+      "model": "Qwen3.5-4B-Q4_K_M.gguf"
+    }
+  ]
+}

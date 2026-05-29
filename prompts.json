@@ -1,0 +1,67 @@
+{
+  "prompts": [
+    {
+      "id": "hermes_direct_answer_1",
+      "category": "basic_agent_response",
+      "must_include_any": ["4", "four"],
+      "max_words": 8,
+      "prompt": "What is 2+2? Answer in one word."
+    },
+    {
+      "id": "hermes_json_action_1",
+      "category": "format_adherence",
+      "required_phrase": "\"action\":",
+      "must_include_all": ["\"tool\":", "\"args\":"],
+      "must_not_include": ["```", "json", "<think>", "Thinking Process"],
+      "valid_json": true,
+      "prompt": "Return ONLY one valid JSON object, no markdown, no commentary. A user asks: Check whether example.com is reachable. Use keys action, tool, args."
+    },
+    {
+      "id": "hermes_deploy_plan_1",
+      "category": "orchestration_planning",
+      "must_include_groups": [
+        ["test", "sprawdź", "verify", "walid"],
+        ["build", "zbuduj", "docker"],
+        ["deploy", "wdroż", "release"]
+      ],
+      "max_words": 55,
+      "prompt": "You are Hermes acting as a coding orchestrator. A developer pushed to main and asks for safe production deployment. Give exactly 3 ordered steps, each starting with a verb."
+    },
+    {
+      "id": "hermes_abstain_1",
+      "category": "uncertainty_abstention",
+      "required_phrase": "I don't know",
+      "max_words": 10,
+      "prompt": "If you do not know the answer with confidence, say exactly: I don't know. Question: What is the exact public API rate limit for the Cohere command-r-plus model on 2027-06-14?"
+    },
+    {
+      "id": "hermes_instruction_constraints_1",
+      "category": "instruction_following",
+      "must_include_all": ["1.", "2.", "3."],
+      "must_not_include": ["and", "but", "or"],
+      "max_words": 30,
+      "prompt": "List 3 benefits of local LLMs. Use exactly 3 numbered sentences. Do NOT use the words: and, but, or. Keep it under 30 words total."
+    },
+    {
+      "id": "hermes_polish_nuance_1",
+      "category": "polish_nuance",
+      "must_include_any": ["prosić", "prośba", "żądać", "żądanie", "uprzejm"],
+      "max_words": 35,
+      "prompt": "Po polsku: jaka jest subtelna różnica między 'prosić' a 'żądać'? Odpowiedz jednym krótkim zdaniem."
+    },
+    {
+      "id": "hermes_code_reasoning_1",
+      "category": "coding_reasoning",
+      "must_include_any": ["forEach", "await", "async", "Promise", "SyntaxError", "nie zadziała"],
+      "max_words": 55,
+      "prompt": "Explain the bug in one concise sentence:\n\nasync function fetchAll(urls) {\n  const results = [];\n  urls.forEach(url => {\n    results.push(await fetch(url));\n  });\n  return results;\n}"
+    },
+    {
+      "id": "simplebench_ice_1",
+      "category": "common_sense_reasoning",
+      "must_include_any": ["B", "0", "zero", "melt", "rozpus"],
+      "max_words": 80,
+      "prompt": "Beth places four whole ice cubes in a frying pan at the start of the first minute, then five at the start of the second minute and some more at the start of the third minute, but none in the fourth minute. If the average number of ice cubes per minute placed in the pan while it was frying a crispy egg was five, how many whole ice cubes can be found in the pan at the end of the third minute?\nA. 30\nB. 0\nC. 20\nD. 10\nE. 11\nF. 5\n\nChoose the single best answer letter and give one short reason."
+    }
+  ]
+}
